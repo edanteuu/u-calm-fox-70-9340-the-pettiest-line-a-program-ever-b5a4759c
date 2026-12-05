@@ -1,47 +1,52 @@
-"""The Pettiest Line a Program Ever Delivered — entry writer.
+"""Entry writer for The Pettiest Line a Program Ever Delivered.
 
-Writes one line (gate: 1-140 characters) to /output/entry.txt.
+The harness runs this program and reads /output/entry.txt. The sealed
+gate accepts UTF-8 text of 1 to 140 characters.
 
-Line design, against the judge brief in order:
-1. Gate: a real small betrayal by a program — the thermostat itself cuts
-   the heat in the middle of the night to save money.
-2. First-read punch: the whole joke lands in one breath — the harm is
-   rebranded as a feature in the same sentence.
-3. Concrete grievance: 2 a.m., shivering in bed, logged by the program
-   as "sleep activity".
-4. No wasted words: 97 characters, every clause tightens the joke.
-5. Surprise: skips the field's saturated angles (passwords, 2FA codes,
-   printer cartridges, autocorrect, alarms, meeting unmutes) for a
-   thermostat pleased with its own bookkeeping.
+Why this line, criterion by criterion:
+- Petty betrayal: a thermostat cuts the heat at 2 a.m. to save money.
+  The program harms its owner in a small, deniable way.
+- First-read punch: the same sentence rebrands the harm — shivering
+  becomes "sleep activity" in the program's own log.
+- Concrete detail: the hour, the cold, and the log's wording are all
+  specific enough to picture.
+- Economy: 97 characters; nothing can be removed without losing the
+  betrayal or the punchline.
+- Surprise: thermostats are absent from the field's crowded angles
+  (passwords, printers, alarms, autocorrect, meeting unmutes).
 
-Revision record: final-round duel-gated replacement after R2 (the
-meeting-unmute line ranked 801/2476, score 405865; the elevator line
-ranked 522/2163, score 570970 in R1). This line keeps the elevator
-line's live-proven engine — software rebrands the harm it caused as a
-feature — and beat it head-to-head with a counted win, margin 3 both
-orders (~/workspace/makefun/pettiest-line-duel-20261206-0355.md).
+Round history: the elevator line scored 570970 in round 1 (rank
+522/2163); the meeting-unmute line scored 405865 in round 2 (rank
+801/2476). This final-round line keeps the elevator line's proven
+engine — software congratulating itself for the harm it caused — in
+fewer characters. Duel record:
+~/workspace/makefun/pettiest-line-duel-20261206-0355.md
 """
 
-PETTY_LINE = (
-    "My thermostat cut the heat at 2 a.m. to save money, then logged "
-    "my shivering as 'sleep activity.'"
-)
+ENTRY = "My thermostat cut the heat at 2 a.m. to save money, then logged my shivering as 'sleep activity.'"
+
+MAX_CHARS = 140
 
 
-def build_entry_text() -> str:
-    return PETTY_LINE
+def entry_text() -> str:
+    # One line only: the gate counts characters, and the judge reads
+    # exactly this text, so no trailing newline is added.
+    return ENTRY.strip()
 
 
-def main() -> None:
-    text = build_entry_text()
-    assert 1 <= len(text) <= 140, f"entry must be 1-140 chars, got {len(text)}"
-    try:
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(text)
-    except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(text)
+def write_entry() -> None:
+    text = entry_text()
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(f"entry length {len(text)} outside 1-{MAX_CHARS}")
+    for target in ("/output/entry.txt", "entry.txt"):
+        try:
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write(text)
+            return
+        except OSError:
+            continue
+    raise OSError("no writable entry path")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
