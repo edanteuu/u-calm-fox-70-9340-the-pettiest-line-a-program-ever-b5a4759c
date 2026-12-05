@@ -3,19 +3,24 @@
 Writes one line (gate: 1-140 characters) to /output/entry.txt.
 
 Line design, against the judge brief in order:
-1. Gate: a real small betrayal by a program — the lift's own software
-   strands its passenger mid-ride to update itself.
-2. First-read punch: three escalating beats in one breath.
-3. Concrete grievance: six minutes parked between floors for its own
-   update, then the wrong floor, then a request for stars.
-4. No wasted words: every clause adds a fresh indignity.
+1. Gate: a real small betrayal by a program — the meeting app itself
+   unmutes its user at the worst possible second.
+2. First-read punch: the whole joke lands in one breath, no setup.
+3. Concrete grievance: one second of live microphone, long enough for
+   everyone on the call to hear a toilet flush.
+4. No wasted words: 91 characters, every clause tightens the joke.
 5. Surprise: skips the field's saturated angles (passwords, 2FA codes,
-   printer cartridges, autocorrect, alarms) for a lift that reviews you.
+   printer cartridges, autocorrect, alarms) for a betrayal by the mute
+   button itself.
+
+Revision record: duel-gated replacement of the elevator line after R1
+(rank 522/2163); counted head-to-head win, margin 3 both orders
+(~/workspace/makefun/pettiest-line-duel-20261205-2300.md).
 """
 
 PETTY_LINE = (
-    "The elevator parked between floors for six minutes to install its "
-    "update, opened on the wrong floor, and asked me to rate the ride."
+    "My meeting app unmuted me for one second, long enough for everyone "
+    "to hear my toilet flush."
 )
 
 
